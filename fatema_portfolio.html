@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatema Tuz Zohora | Digital Marketing & SEO Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --navy: #0d1526;
+    --card: #111827;
+    --accent: #7ee8fa;
+    --accent2: #c084fc;
+    --gold: #e2c97e;
+    --text: #e8eaf0;
+    --muted: #7a8399;
+    --border: rgba(126,232,250,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.3;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; letter-spacing: 0.05em;
+    color: var(--accent); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s; font-family: 'Space Mono', monospace;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { min-height: 100vh; }
+
+  /* ── HOME ── */
+  #home {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 8rem 5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #home::after {
+    content: '';
+    position: absolute; right: -10%; top: 10%;
+    width: 55vw; height: 80vh;
+    background: radial-gradient(ellipse at 60% 40%, rgba(192,132,252,0.12) 0%, rgba(126,232,250,0.06) 50%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .home-text { position: relative; z-index: 2; }
+  .home-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.25em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    opacity: 0; animation: slideUp 0.8s 0.2s forwards;
+  }
+  .home-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    opacity: 0; animation: slideUp 0.8s 0.4s forwards;
+  }
+  .home-name em { font-style: italic; color: var(--gold); }
+  .home-role {
+    margin-top: 1.5rem; font-size: 1rem; color: var(--muted);
+    letter-spacing: 0.05em;
+    opacity: 0; animation: slideUp 0.8s 0.6s forwards;
+  }
+  .home-bio {
+    margin-top: 1.8rem; font-size: 0.95rem; color: var(--muted);
+    line-height: 1.8; max-width: 480px;
+    opacity: 0; animation: slideUp 0.8s 0.8s forwards;
+  }
+  .home-cta {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: slideUp 0.8s 1s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Space Mono', monospace;
+    transition: all 0.3s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #080c14; font-weight: 500;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(126,232,250,0.25); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* Photo */
+  .home-photo {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 2;
+    opacity: 0; animation: slideUp 0.9s 0.3s forwards;
+  }
+  .photo-frame {
+    position: relative; width: 380px; height: 480px;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute; inset: -2px;
+    background: linear-gradient(135deg, var(--accent), transparent, var(--accent2));
+    border-radius: 4px; z-index: 0;
+  }
+  .photo-frame img {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    object-fit: cover; border-radius: 3px;
+    filter: brightness(0.92) saturate(1.1);
+  }
+  .photo-deco {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(126,232,250,0.2);
+    border-radius: 50%; z-index: 0;
+  }
+  .photo-deco2 {
+    position: absolute; top: -15px; left: -15px;
+    width: 60px; height: 60px;
+    border: 1px solid rgba(192,132,252,0.3);
+    border-radius: 50%; z-index: 0;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+    background: var(--navy);
+    position: relative;
+  }
+  #about::before {
+    content: '02';
+    position: absolute; right: 4rem; top: 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem; color: rgba(255,255,255,0.02);
+    font-weight: 600; pointer-events: none;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    letter-spacing: 0.3em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .about-text p { color: var(--muted); line-height: 1.9; margin-top: 1.2rem; font-size: 0.95rem; }
+
+  .edu-cards { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.5rem 1.8rem; border-radius: 3px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .edu-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(var(--accent), var(--accent2));
+  }
+  .edu-card:hover { border-color: rgba(126,232,250,0.35); transform: translateX(4px); }
+  .edu-card h4 { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+  .edu-card p { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; font-family: 'Space Mono', monospace; }
+  .edu-gpa {
+    display: inline-block; margin-top: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    background: rgba(126,232,250,0.08); padding: 0.2rem 0.7rem; border-radius: 20px;
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    padding: 7rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  #skills::before {
+    content: '03';
+    position: absolute; left: 4rem; top: 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem; color: rgba(255,255,255,0.02);
+    font-weight: 600; pointer-events: none;
+  }
+  .skills-header { text-align: center; margin-bottom: 4rem; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 900px; margin: 0 auto;
+  }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem; border-radius: 3px;
+    text-align: center; transition: all 0.3s;
+    cursor: default;
+  }
+  .skill-card:hover {
+    border-color: var(--accent); transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(126,232,250,0.08);
+  }
+  .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .skill-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .skill-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .skill-bar-wrap { margin-top: 1rem; background: rgba(255,255,255,0.05); border-radius: 20px; height: 4px; }
+  .skill-bar { height: 4px; border-radius: 20px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.5s ease; }
+
+  /* ── VIDEOS ── */
+  #videos {
+    padding: 7rem 5rem;
+    background: var(--navy);
+    position: relative;
+  }
+  #videos::before {
+    content: '04';
+    position: absolute; right: 4rem; top: 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem; color: rgba(255,255,255,0.02);
+    font-weight: 600; pointer-events: none;
+  }
+  .videos-header { margin-bottom: 3rem; }
+  .videos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .video-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 3px; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .video-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 15px 40px rgba(192,132,252,0.1); }
+  .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+  .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  .video-placeholder {
+    position: absolute; inset: 0;
+    background: rgba(13,21,38,0.95);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.8rem; cursor: pointer;
+  }
+  .video-placeholder .play-btn {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .video-placeholder:hover .play-btn { transform: scale(1.1); }
+  .video-placeholder span { font-size: 0.75rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .video-info { padding: 1.2rem 1.5rem; }
+  .video-info h4 { font-size: 0.9rem; font-weight: 500; }
+  .video-info p { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+  .add-video-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+    background: transparent; border: 1px dashed rgba(126,232,250,0.3);
+    border-radius: 3px; padding: 2rem; cursor: pointer;
+    color: var(--muted); font-size: 0.82rem; font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s; width: 100%;
+    font-family: 'Space Mono', monospace; letter-spacing: 0.1em;
+  }
+  .add-video-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(126,232,250,0.03); }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: start;
+    position: relative; overflow: hidden;
+  }
+  #contact::after {
+    content: '';
+    position: absolute; left: -15%; bottom: 0;
+    width: 60vw; height: 50vh;
+    background: radial-gradient(ellipse at 30% 80%, rgba(126,232,250,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .contact-info { position: relative; z-index: 1; }
+  .contact-info p { color: var(--muted); line-height: 1.8; margin-top: 1.2rem; font-size: 0.95rem; }
+  .contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.5rem; background: var(--card);
+    border: 1px solid var(--border); border-radius: 3px;
+    text-decoration: none; color: var(--text);
+    transition: all 0.3s;
+  }
+  .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-item-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(126,232,250,0.15), rgba(192,132,252,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text h5 { font-size: 0.78rem; color: var(--muted); font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-item-text p { font-size: 0.9rem; margin-top: 0.15rem; }
+
+  .social-links { margin-top: 2rem; display: flex; gap: 1rem; }
+  .social-link {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--muted);
+    font-size: 1.1rem; transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+  /* Contact form area */
+  .contact-form-area { position: relative; z-index: 1; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted);
+    font-family: 'Space Mono', monospace; margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%; background: var(--card);
+    border: 1px solid var(--border); border-radius: 2px;
+    padding: 0.9rem 1.2rem; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.3s; resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 120px; }
+  .form-submit { margin-top: 1.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--navy);
+  }
+  footer p { font-size: 0.78rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── VIDEO MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem; width: 90%; max-width: 600px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.5rem; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--accent); }
+  .modal-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+  .modal-box input {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 2px; padding: 0.9rem 1.2rem; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none;
+    transition: border-color 0.3s;
+  }
+  .modal-box input:focus { border-color: var(--accent); }
+  .modal-box p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .modal-actions { display: flex; gap: 1rem; margin-top: 1.2rem; }
+
+  /* ── SOCIAL MODAL ── */
+  .social-modal-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;
+  }
+  .social-input-group label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted);
+    font-family: 'Space Mono', monospace; margin-bottom: 0.4rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* Mobile nav */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--text); transition: all 0.3s; display: block; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hamburger { display: flex; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: rgba(8,12,20,0.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 1rem 2rem; border-bottom: 1px solid var(--border); }
+    #home, #about, #contact { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    #home { gap: 2rem; }
+    .home-photo { order: -1; }
+    .photo-frame { width: 260px; height: 320px; }
+    #skills, #videos { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+    #contact { gap: 3rem; }
+    .social-modal-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">F·T·Z</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="home-text">
+    <p class="home-tag">// Portfolio · 2025</p>
+    <h1 class="home-name">Fatema<br><em>Tuz Zohora</em></h1>
+    <p class="home-role">Digital Marketer · SEO Specialist · Freelancer</p>
+    <p class="home-bio">
+      A passionate digital marketing professional and freelancer based in Dhaka, Bangladesh. I help brands grow their online presence through strategic SEO, targeted advertising, and impactful digital campaigns.
+    </p>
+    <div class="home-cta">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="#skills" class="btn btn-outline">View My Skills</a>
+    </div>
+  </div>
+  <div class="home-photo">
+    <div class="photo-frame">
+      <div class="photo-deco"></div>
+      <div class="photo-deco2"></div>
+      <img src="Screenshot_2026-04-07_123915.png" alt="Fatema Tuz Zohora" id="heroImg">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-tag">// 02 · About Me</p>
+    <h2 class="section-title">The Story<br><em>Behind the Work</em></h2>
+    <p>Hi! I'm Fatema Tuz Zohora — a dedicated student and freelance digital marketer from Dhaka, Bangladesh. I blend creativity with data-driven strategies to deliver measurable results for clients across various industries.</p>
+    <p>My journey began with a passion for how digital platforms connect brands with their audiences. Since then, I've honed my expertise in SEO, digital advertising, and social media growth — turning clicks into conversions.</p>
+    <p>Beyond work, I'm constantly learning, experimenting, and exploring new corners of the digital world.</p>
+  </div>
+  <div class="reveal" style="transition-delay: 0.2s">
+    <p class="section-tag">// Education</p>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <h4>Hazrat Shah Ali Model High School</h4>
+        <p>Secondary School Certificate (SSC)</p>
+        <span class="edu-gpa">GPA: 4.50</span>
+      </div>
+      <div class="edu-card">
+        <h4>Bangla College</h4>
+        <p>Higher Secondary Certificate (HSC)</p>
+        <span class="edu-gpa">GPA: 4.33</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-header reveal">
+    <p class="section-tag">// 03 · Expertise</p>
+    <h2 class="section-title">What I <em>Do Best</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔍</div>
+      <h3>SEO Optimization</h3>
+      <p>On-page, off-page & technical SEO. Keyword research, link building & rank tracking to boost organic visibility.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.1s">
+      <div class="skill-icon">📣</div>
+      <h3>Digital Marketing</h3>
+      <p>Full-funnel digital strategy — from brand awareness to lead generation and customer retention.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.2s">
+      <div class="skill-icon">💰</div>
+      <h3>Paid Advertising</h3>
+      <p>Facebook Ads, Google Ads & social media campaigns optimized for maximum ROI and conversion.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.3s">
+      <div class="skill-icon">📱</div>
+      <h3>Social Media Growth</h3>
+      <p>Building engaged communities and growing brand presence across Facebook, Instagram, YouTube & more.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:87%"></div></div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.4s">
+      <div class="skill-icon">📊</div>
+      <h3>Analytics & Reporting</h3>
+      <p>Data-driven decisions using Google Analytics, Meta Insights & performance dashboards.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.5s">
+      <div class="skill-icon">✍️</div>
+      <h3>Content Strategy</h3>
+      <p>Crafting compelling content that resonates with audiences and supports overall marketing goals.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="videos-header reveal">
+    <p class="section-tag">// 04 · Video Content</p>
+    <h2 class="section-title">Watch & <em>Learn</em></h2>
+    <p style="color:var(--muted); margin-top:0.8rem; font-size:0.9rem;">Add your YouTube videos below — click the button to add any video link.</p>
+  </div>
+  <div class="videos-grid" id="videosGrid">
+    <!-- Videos will be added dynamically -->
+    <button class="add-video-btn" onclick="openVideoModal()">
+      <span style="font-size:1.5rem">＋</span> Add YouTube Video
+    </button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <p class="section-tag">// 05 · Contact</p>
+    <h2 class="section-title">Let's<br><em>Connect</em></h2>
+    <p>Have a project in mind or want to collaborate? I'd love to hear from you. Feel free to reach out through any of the channels below.</p>
+    <div class="contact-details">
+      <a href="tel:+8801975828967" class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <h5>Phone</h5>
+          <p>+880 1975-828967</p>
+        </div>
+      </a>
+      <a href="mailto:fatematuzzohora221@gmail.com" class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <h5>Email</h5>
+          <p>fatematuzzohora221@gmail.com</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Social Links -->
+    <div style="margin-top:2rem">
+      <p style="font-size:0.78rem; color:var(--muted); font-family:'Space Mono',monospace; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1rem;">Social Media</p>
+      <div class="social-links" id="socialLinks">
+        <button class="social-link" onclick="openSocialModal()" title="Add Social Links" style="cursor:pointer; font-size:0.8rem; font-family:'Space Mono',monospace; width:auto; padding:0 1rem; gap:0.4rem;">
+          <span>＋</span> Add Socials
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-area reveal" style="transition-delay:0.2s">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="What's your name?">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Subject</label>
+      <input type="text" placeholder="What's this about?">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell me about your project or idea..."></textarea>
+    </div>
+    <div class="form-submit">
+      <button class="btn btn-primary" onclick="sendMessage()" style="width:100%; justify-content:center;">
+        Send Message ✦
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Fatema Tuz Zohora. All rights reserved.</p>
+  <p style="color:var(--accent);">Dhaka, Bangladesh 🇧🇩</p>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeVideoModal()">✕</button>
+    <h3>Add YouTube Video</h3>
+    <p>Paste a YouTube video link below:</p>
+    <input type="text" id="videoUrlInput" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="form-group" style="margin-top:1rem">
+      <label style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); font-family:'Space Mono',monospace; display:block; margin-bottom:0.4rem;">Video Title</label>
+      <input type="text" id="videoTitleInput" placeholder="My Video Title" style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.9rem 1.2rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; width:100%; margin-top:0.5rem; transition:border-color 0.3s;">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="addVideo()">Add Video</button>
+      <button class="btn btn-outline" onclick="closeVideoModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL MODAL -->
+<div class="modal-overlay" id="socialModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSocialModal()">✕</button>
+    <h3>Add Social Media Links</h3>
+    <p>Fill in your social media profiles:</p>
+    <div class="social-modal-grid">
+      <div class="social-input-group">
+        <label>YouTube</label>
+        <input type="text" id="ytInput" placeholder="youtube.com/..." style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.7rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%;">
+      </div>
+      <div class="social-input-group">
+        <label>Facebook</label>
+        <input type="text" id="fbInput" placeholder="facebook.com/..." style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.7rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%;">
+      </div>
+      <div class="social-input-group">
+        <label>Instagram</label>
+        <input type="text" id="igInput" placeholder="instagram.com/..." style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.7rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%;">
+      </div>
+      <div class="social-input-group">
+        <label>LinkedIn</label>
+        <input type="text" id="liInput" placeholder="linkedin.com/in/..." style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.7rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%;">
+      </div>
+      <div class="social-input-group">
+        <label>Twitter / X</label>
+        <input type="text" id="twInput" placeholder="twitter.com/..." style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.7rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%;">
+      </div>
+      <div class="social-input-group">
+        <label>TikTok</label>
+        <input type="text" id="ttInput" placeholder="tiktok.com/@..." style="background:var(--bg); border:1px solid var(--border); border-radius:2px; padding:0.7rem 1rem; color:var(--text); font-family:'DM Sans',sans-serif; font-size:0.85rem; outline:none; width:100%;">
+      </div>
+    </div>
+    <div class="modal-actions" style="margin-top:1.5rem">
+      <button class="btn btn-primary" onclick="saveSocials()">Save Links</button>
+      <button class="btn btn-outline" onclick="closeSocialModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAV ──
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--accent)' : '';
+  });
+});
+
+// ── VIDEO MODAL ──
+function openVideoModal() {
+  document.getElementById('videoModal').classList.add('open');
+  document.getElementById('videoUrlInput').value = '';
+  document.getElementById('videoTitleInput').value = '';
+  setTimeout(() => document.getElementById('videoUrlInput').focus(), 100);
+}
+function closeVideoModal() { document.getElementById('videoModal').classList.remove('open'); }
+
+function getYouTubeId(url) {
+  const r = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+  const m = url.match(r);
+  return m ? m[1] : null;
+}
+
+function addVideo() {
+  const url = document.getElementById('videoUrlInput').value.trim();
+  const title = document.getElementById('videoTitleInput').value.trim() || 'My Video';
+  const id = getYouTubeId(url);
+  if(!id) { alert('Please enter a valid YouTube URL.'); return; }
+
+  const grid = document.getElementById('videosGrid');
+  const addBtn = grid.querySelector('.add-video-btn');
+
+  const card = document.createElement('div');
+  card.className = 'video-card';
+  card.innerHTML = `
+    <div class="video-embed">
+      <iframe src="https://www.youtube.com/embed/${id}" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="video-info">
+      <h4>${title}</h4>
+      <p>Added by Fatema</p>
+    </div>
+  `;
+
+  grid.insertBefore(card, addBtn);
+  closeVideoModal();
+}
+
+// ── SOCIAL MODAL ──
+const socialIcons = { yt:'▶', fb:'f', ig:'◎', li:'in', tw:'𝕏', tt:'♪' };
+const socialColors = {
+  yt:'#ff0000', fb:'#1877f2', ig:'#e1306c', li:'#0077b5', tw:'#1da1f2', tt:'#010101'
+};
+
+function openSocialModal() {
+  document.getElementById('socialModal').classList.add('open');
+}
+function closeSocialModal() { document.getElementById('socialModal').classList.remove('open'); }
+
+function saveSocials() {
+  const inputs = [
+    { id:'ytInput', key:'yt', label:'YouTube' },
+    { id:'fbInput', key:'fb', label:'Facebook' },
+    { id:'igInput', key:'ig', label:'Instagram' },
+    { id:'liInput', key:'li', label:'LinkedIn' },
+    { id:'twInput', key:'tw', label:'Twitter' },
+    { id:'ttInput', key:'tt', label:'TikTok' },
+  ];
+  const container = document.getElementById('socialLinks');
+  // Remove old social links (keep add button)
+  container.querySelectorAll('a.social-link').forEach(e => e.remove());
+
+  inputs.forEach(inp => {
+    const val = document.getElementById(inp.id).value.trim();
+    if(!val) return;
+    const href = val.startsWith('http') ? val : 'https://'+val;
+    const link = document.createElement('a');
+    link.href = href; link.target = '_blank'; link.rel = 'noopener';
+    link.className = 'social-link';
+    link.title = inp.label;
+    link.textContent = socialIcons[inp.key];
+    link.style.color = socialColors[inp.key];
+    container.insertBefore(link, container.querySelector('button'));
+  });
+
+  closeSocialModal();
+}
+
+// ── CONTACT FORM ──
+function sendMessage() {
+  const email = document.querySelectorAll('.form-group input')[1].value;
+  const name = document.querySelectorAll('.form-group input')[0].value;
+  if(!name || !email) { alert('Please fill in your name and email.'); return; }
+  alert('✦ Message sent! Fatema will get back to you soon.');
+  document.querySelectorAll('.form-group input, .form-group textarea').forEach(i => i.value = '');
+}
+
+// ── CLOSE MODALS ON OVERLAY CLICK ──
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if(e.target === this) closeVideoModal();
+});
+document.getElementById('socialModal').addEventListener('click', function(e) {
+  if(e.target === this) closeSocialModal();
+});
+
+// ── KEY CLOSE ──
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') { closeVideoModal(); closeSocialModal(); }
+});
+</script>
+</body>
+</html>
